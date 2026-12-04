@@ -1,0 +1,255 @@
+/* Базовые настройки */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #333;
+  background: #fff;
+}
+
+/* Верхняя панель */
+.site-header {
+  position: relative;
+  z-index: 5;
+  min-height: 58px;
+  width: 100%;
+  padding: 0 8.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+}
+
+.logo {
+  color: #b7b7b7;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.navigation {
+  display: flex;
+  gap: 30px;
+}
+
+.navigation a {
+  color: #333;
+  text-decoration: none;
+  font-size: 13px;
+  transition: color .2s ease;
+}
+
+.navigation a:hover {
+  color: #70adbd;
+}
+
+.menu-button {
+  display: none;
+  width: 38px;
+  height: 34px;
+  padding: 7px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.menu-button span {
+  display: block;
+  height: 2px;
+  margin: 4px 0;
+  background: #333;
+}
+
+/* Основная область и карточки */
+.cards-section {
+  position: relative;
+  isolation: isolate;
+  min-height: 620px;
+  padding: 88px 20px 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #70adbd;
+}
+
+.decor {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background: rgba(195, 228, 235, .72);
+}
+
+.decor-one {
+  width: min(57vw, 560px);
+  height: min(45vw, 440px);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  border-radius: 48% 52% 62% 38% / 42% 38% 62% 58%;
+}
+
+.decor-two {
+  width: 190px;
+  height: 190px;
+  left: 18%;
+  top: 31%;
+  opacity: .45;
+  border-radius: 58% 42% 38% 62% / 52% 48% 52% 48%;
+}
+
+.cards-grid {
+  width: min(100%, 578px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.card {
+  min-height: 170px;
+  padding: 17px 19px 16px;
+  border: 1px solid rgba(76, 151, 169, .45);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(27, 74, 84, .06);
+}
+
+.card-number {
+  display: block;
+  margin-bottom: 12px;
+  color: #70adbd;
+  font-size: 27px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.card p {
+  margin: 0;
+  color: #777;
+  font-size: 12px;
+  line-height: 1.65;
+  font-style: italic;
+}
+
+/* Нижняя часть */
+.site-footer {
+  min-height: 112px;
+  padding: 27px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: #303030;
+  color: #fff;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+  font-size: 11px;
+}
+
+.site-footer .credits {
+  color: #a9cbd2;
+  font-size: 10px;
+}
+
+/* Планшеты */
+@media (max-width: 700px) {
+  .site-header {
+    min-height: 58px;
+    padding: 0 6%;
+  }
+
+  .menu-button {
+    display: block;
+  }
+
+  .navigation {
+    position: absolute;
+    top: 58px;
+    right: 0;
+    left: 0;
+    display: none;
+    padding: 18px 6%;
+    flex-direction: column;
+    gap: 16px;
+    background: #fff;
+    box-shadow: 0 8px 12px rgba(0, 0, 0, .08);
+  }
+
+  .navigation.navigation-open {
+    display: flex;
+  }
+
+  .cards-section {
+    min-height: 75vh;
+    padding: 58px 6vw;
+  }
+
+  .cards-grid {
+    width: min(100%, 540px);
+    gap: 12px;
+  }
+
+  .card {
+    min-height: 158px;
+    padding: 15px;
+  }
+
+  .card p {
+    font-size: 11px;
+  }
+}
+
+/* Телефоны */
+@media (max-width: 480px) {
+  .cards-section {
+    min-height: auto;
+    padding: 42px 7vw;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+    width: min(100%, 360px);
+    gap: 13px;
+  }
+
+  .card {
+    min-height: 130px;
+    padding: 17px 19px;
+  }
+
+  .card-number {
+    font-size: 25px;
+    margin-bottom: 9px;
+  }
+
+  .card p {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .decor-one {
+    width: 115vw;
+    height: 90vw;
+  }
+
+  .decor-two {
+    display: none;
+  }
+
+  .site-footer {
+    min-height: 100px;
+  }
+}

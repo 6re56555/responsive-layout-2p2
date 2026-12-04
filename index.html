@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Адаптивная страница с сеткой из шести информационных карточек.">
+  <title>Grid Repeater — адаптивная вёрстка</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#" aria-label="На главную">logo</a>
+    <button class="menu-button" aria-label="Открыть меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="navigation" aria-label="Основная навигация">
+      <a href="#cards">Разделы</a>
+      <a href="#about">О проекте</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cards-section" id="cards">
+      <div class="decor decor-one"></div>
+      <div class="decor decor-two"></div>
+      <div class="cards-grid">
+        <article class="card">
+          <span class="card-number">01</span>
+          <p>Простые решения помогают быстрее справляться с повседневными задачами. Выберите подходящий вариант и начните с небольших шагов.</p>
+        </article>
+        <article class="card">
+          <span class="card-number">02</span>
+          <p>Продуманная организация информации делает работу удобнее. Все важные сведения собраны в одном месте и доступны в понятном формате.</p>
+        </article>
+        <article class="card">
+          <span class="card-number">03</span>
+          <p>Последовательный подход помогает сохранять внимание к деталям и получать качественный результат на каждом этапе работы.</p>
+        </article>
+        <article class="card">
+          <span class="card-number">04</span>
+          <p>Используйте современные инструменты, чтобы оптимизировать процесс, экономить время и находить новые возможности для развития.</p>
+        </article>
+        <article class="card">
+          <span class="card-number">05</span>
+          <p>Гибкая структура подходит для разных устройств. Страница автоматически адаптируется под размер экрана компьютера, планшета или телефона.</p>
+        </article>
+        <article class="card">
+          <span class="card-number">06</span>
+          <p>Небольшие улучшения складываются в большой результат. Изучайте возможности, экспериментируйте и выбирайте лучшее решение.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="about">
+    <p>Пример адаптивной веб-страницы</p>
+    <p class="credits">Учебный проект · HTML5 и CSS3</p>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector('.menu-button');
+    const navigation = document.querySelector('.navigation');
+
+    menuButton.addEventListener('click', () => {
+      const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!isOpen));
+      navigation.classList.toggle('navigation-open');
+    });
+  </script>
+</body>
+</html>
